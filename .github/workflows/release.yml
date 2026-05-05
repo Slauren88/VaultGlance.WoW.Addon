@@ -1,0 +1,32 @@
+name: Package AddOn
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build addon zip
+        run: |
+          mkdir -p dist/VaultGlance
+          rsync -av \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='dist' \
+            ./ dist/VaultGlance/
+          cd dist
+          zip -r "VaultGlance-${{ github.event.release.tag_name }}.zip" VaultGlance
+
+      - name: Attach zip to release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/VaultGlance-${{ github.event.release.tag_name }}.zip

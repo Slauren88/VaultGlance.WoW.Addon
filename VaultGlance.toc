@@ -2,7 +2,7 @@
 ## Title: |cFF00CCFFVault|rGlance
 ## Notes: Shows Great Vault progress with completed activities, threshold separators, and delve tracking.
 ## Author: Slaur
-## Version: 0.1.1
+## Version: 0.1.2
 ## SavedVariables: VaultGlanceDB
 ## SavedVariablesPerCharacter: VaultGlanceCharDB
 ## DefaultState: enabled
